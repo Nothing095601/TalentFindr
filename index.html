@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TalentFindr — Modern Job Board</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="utility.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@500;700&display=swap"
+    rel="stylesheet">
+</head>
+
+<body class="light">
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <h1 class="logo-gradient">TalentFindr</h1>
+        <span class="tag">Find your next opportunity</span>
+      </div>
+      <nav class="header-actions">
+        <button id="hamburger" class="hamburger"><i class="fas fa-bars"></i></button>
+        <div class="nav-links">
+          <button id="postJobBtn" class="btn-outline"><i class="fas fa-plus"></i> Post a Job</button>
+          <button id="employerLoginBtn" class="btn-primary">Employer Login</button>
+          <button id="candidateLoginBtn" class="btn-ghost">Candidate</button>
+        </div>
+      </nav>
+
+    </div>
+  </header>
+
+  <main class="container">
+    <aside class="sidebar">
+      <div class="side-brand"><i class="fas fa-briefcase"></i> Employer Portal</div>
+      <ul class="side-links">
+        <li id="manageListingsBtn"><i class="fas fa-list"></i> Manage Listings</li>
+        <li><i class="fas fa-bookmark"></i> Saved Jobs</li>
+        <li><i class="fas fa-info-circle"></i> About</li>
+      </ul>
+    </aside>
+
+    <section class="content">
+      <section class="search-section">
+        <h2>Explore jobs</h2>
+        <div class="search-row">
+          <input id="job-title-search" placeholder="Job title, keyword or company">
+          <input id="job-location-search" placeholder="Location (Remote, Mumbai...)">
+          <button id="searchBtn" class="btn-accent"><i class="fas fa-search"></i> Search</button>
+        </div>
+      </section>
+
+      <section class="job-listings">
+        <h3>All Job Openings</h3>
+        <div id="jobs-container" class="cardcontainer">
+          <p id="no-jobs-message" class="muted" style="display:none">No jobs found matching your criteria.</p>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- Modals -->
+
+  <!-- Post Job Modal -->
+  <div id="postJobModal" class="modal hidden">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal('postJobModal')">&times;</button>
+      <h3>Post a Job</h3>
+      <form id="postJobForm" class="form-grid">
+        <div class="field"><label>Job Title</label><input id="post_title" required></div>
+        <div class="field"><label>Company</label><input id="post_company" required></div>
+        <div class="field"><label>Location</label><input id="post_location" placeholder="e.g., Remote, Mumbai"></div>
+        <div class="field"><label>Salary</label><input id="post_salary" placeholder="e.g., ₹8-12 LPA"></div>
+        <div class="field full"><label>Description</label><textarea id="post_description" rows="4"></textarea></div>
+        <div class="field"><label>Contact Email</label><input id="post_contact" type="email"
+            placeholder="hr@company.com" required></div>
+        <div class="actions full">
+          <button type="button" class="btn-outline" onclick="closeModal('postJobModal')">Cancel</button>
+          <button type="submit" class="btn-primary">Post Job</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Apply Modal -->
+  <div id="applyModal" class="modal hidden">
+    <div class="modal-card small">
+      <button class="modal-close" onclick="closeModal('applyModal')">&times;</button>
+      <h3>Apply for Job</h3>
+      <div class="field"><label>Your Name</label><input id="applicantName"></div>
+      <div class="field"><label>Email</label><input id="applicantEmail" type="email"></div>
+      <div class="field full"><label>Message</label><textarea id="applicantMessage" rows="4"
+          placeholder="Short note to hiring team"></textarea></div>
+      <div class="actions full">
+        <button class="btn-outline" onclick="closeModal('applyModal')">Cancel</button>
+        <button class="btn-accent" onclick="submitApplication()">Send Email</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Job Modal -->
+  <div id="editJobModal" class="modal hidden">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal('editJobModal')">&times;</button>
+      <h3>Edit Job</h3>
+      <form id="editJobForm" class="form-grid">
+        <div class="field"><label>Job Title</label><input id="edit_title" required></div>
+        <div class="field"><label>Company</label><input id="edit_company" required></div>
+        <div class="field"><label>Location</label><input id="edit_location"></div>
+        <div class="field"><label>Salary</label><input id="edit_salary"></div>
+        <div class="field full"><label>Description</label><textarea id="edit_description" rows="4"></textarea></div>
+        <div class="field"><label>Contact Email</label><input id="edit_contact" type="email"></div>
+        <div class="actions full">
+          <button type="button" class="btn-outline" onclick="closeModal('editJobModal')">Cancel</button>
+          <button type="submit" class="btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Employer / Candidate / Admin Modals (lightweight demo) -->
+  <div id="employerLoginModal" class="modal hidden">
+    <div class="modal-card small">
+      <button class="modal-close" onclick="closeModal('employerLoginModal')">&times;</button>
+      <h3>Employer Login</h3>
+      <div class="field"><label>Email</label><input id="empLoginEmail" type="email"></div>
+      <div class="field"><label>Password</label><input id="empLoginPassword" type="password"></div>
+      <div class="actions full"><button class="btn-primary" onclick="employerLogin()">Login</button></div>
+    </div>
+  </div>
+
+  <div id="candidateSignupModal" class="modal hidden">
+    <div class="modal-card small">
+      <button class="modal-close" onclick="closeModal('candidateSignupModal')">&times;</button>
+      <h3>Candidate Signup</h3>
+      <div class="field"><label>Full Name</label><input id="candRegName"></div>
+      <div class="field"><label>Email</label><input id="candRegEmail" type="email"></div>
+      <div class="actions full"><button class="btn-primary" onclick="candidateRegister()">Sign Up</button></div>
+    </div>
+  </div>
+
+  <!-- Admin Login + Dashboard -->
+  <div id="adminLoginModal" class="modal hidden">
+    <div class="modal-card small">
+      <button class="modal-close" onclick="closeModal('adminLoginModal')">&times;</button>
+      <h3>Admin Login</h3>
+      <div class="field"><label>Username</label><input id="adminUser"></div>
+      <div class="field"><label>Password</label><input id="adminPass" type="password"></div>
+      <div class="actions full"><button class="btn-primary" onclick="adminLogin()">Login</button></div>
+    </div>
+  </div>
+
+  <div id="adminDashboard" class="modal hidden">
+    <div class="modal-card wide">
+      <button class="modal-close" onclick="closeModal('adminDashboard')">&times;</button>
+      <h3>Admin Dashboard</h3>
+      <div class="actions" style="margin-bottom:12px">
+        <button class="btn-outline" onclick="showAllJobs()">View All Jobs</button>
+        <button class="btn-danger" onclick="removeSpam()">Remove Spam</button>
+      </div>
+      <div id="adminJobList"></div>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div id="toast" class="toast hidden"></div>
+
+  <footer class="site-footer">
+    <div>© TalentFindr — Built with ❤️</div>
+    <div class="footer-links"><a>About</a> · <a>Contact</a></div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
